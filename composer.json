@@ -27,7 +27,7 @@
         "php": ">=8.5",
         "ext-mbstring": "*",
         "ext-sodium": "*",
-        "phil/document-import": "^0.1@dev",
+        "phil/document-import": "^0.1.2@dev",
         "phil/svg-sanitizer": "^0.1@dev",
         "phil/ujo": "^0.1@dev",
         "psr/event-dispatcher": "^1.0",
@@ -35,20 +35,20 @@
         "symfony/dependency-injection": "^8.2"
     },
     "require-dev": {
-        "phil/media-bundle": "^0.2@dev",
+        "phil/media-bundle": "^0.3@dev",
         "phil/upload-scan": "^0.1@dev",
         "phil/upload-scan-bundle": "^0.1@dev",
         "phpunit/phpunit": "^13.4",
         "psr/log": "^3.0",
         "symfony/clock": "^8.2",
         "symfony/event-dispatcher": "^8.2",
-        "symfony/event-dispatcher-contracts": "^3.6",
+        "symfony/event-dispatcher-contracts": "^3.8",
         "symfony/framework-bundle": "^8.2",
         "symfony/http-kernel": "^8.2",
         "symfony/messenger": "^8.2",
         "symfony/twig-bundle": "^8.2",
         "symfony/yaml": "^8.2",
-        "twig/twig": "^3.21"
+        "twig/twig": "^3.31.1"
     },
     "suggest": {
         "phil/media-bundle": "For the imported images stored in the media library",

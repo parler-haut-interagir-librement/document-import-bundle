@@ -1,8 +1,37 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/document-import-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.1-alpha - 2026-12-08
+
+Documentation and development only.
+
+### Changed
+
+- [Imports on a worker](doc/worker.md) recommends `messenger:consume --concurrency` for imports, which are slow
+  handlers, now that Symfony 8.2.0 no longer has the parent flush a child inside a handler (symfony/symfony#68459); it
+  explains the first message of each group after every restart, the connections multiplied by the size of the pool,
+  separate transports and workers for slow and urgent messages, `--time-limit`, and `--memory-limit`, which also stops
+  the parent past the limit.
+
+- The development requirements accept `phil/media-bundle` 0.3, the minor version of its main branch and no earlier one,
+  so that the package installs on its own beside that bundle.
+- The development requirements ask for the latest minor of each dependency (`twig/twig` 3.31,
+  `symfony/event-dispatcher-contracts` 3.8).
+- The development requirements take `twig/twig` 3.31.1 or later, which fixes the advisories of its sandbox published on
+  2026-11-24.
+
+### Security
+
+- [FrankenPHP's worker mode](doc/worker.md#frankenphps-worker-mode) asks for FrankenPHP 1.14.1 or later in worker mode,
+  a `worker` declared by its `file` without a `match` rule, a fixed `root` for `php_server`, and `random_int()` or
+  `Random\Randomizer` rather than `mt_rand()`, `rand()` or `shuffle()`, which a worker never seeds again.
+- Requires `phil/document-import` 0.1.2-alpha, which no longer accepts the versions of `phil/markup` before its security
+  fix; earlier versions are no longer accepted.
 
 ## 0.1.0-alpha - 2026-11-20
 

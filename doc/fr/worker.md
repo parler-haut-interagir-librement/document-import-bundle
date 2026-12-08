@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=38f78d62fde98a4d501c50660045ab9753423affc489c95b7e35503062432e12 -->
+<!-- phil-dev source-sha256=3d20454c924df41075d6592ecf2ec4ab8fa151c982e87bbff4ef8038b7530001 -->
 # Importations sur un worker
 
 Une grande archive ou un grand PDF est lu en mémoire et ses images sont stockées une par une : importer un livre est une
@@ -100,3 +100,63 @@ plus vieux que la plus longue importation qu'elle attend.
 `async.transport` achemine `ImportDocument` vers un transport de Messenger, avant l'acheminement propre à l'application,
 qui l'emporte lorsqu'il nomme aussi le message. Sans lui, l'application achemine le message, ou Messenger le traite aussitôt
 dans la requête.
+
+## Exécuter le *worker*
+
+Une importation peut durer des secondes ou des minutes. Acheminez `ImportDocument` vers un transport à part, et
+consommez-le avec des *workers* à part, pour qu'une longue importation ne retarde jamais les messages qu'un utilisateur
+attend, comme un courriel :
+
+```yaml
+# config/packages/phil_document_import.yaml
+phil_document_import:
+    async:
+        transport: document_import
+```
+
+```sh
+php bin/console messenger:consume document_import --time-limit=3600
+```
+
+Un *worker* vérifie `--time-limit` entre les messages et n'arrête jamais une importation en cours : fixez-le plus long
+que l'importation la plus lente, pour qu'un *worker* ne redémarre pas après presque chaque message, et donnez au
+gestionnaire de processus un délai d'arrêt plus long que cette importation.
+
+Pour importer plus de documents à la fois, lancez plusieurs *workers* sur le transport, ou un seul *worker* avec
+`messenger:consume --concurrency=N`. Les importations sont les gestionnaires qui conviennent à `--concurrency` : elles
+attendent l'antivirus, le disque et la médiathèque. Depuis Symfony 8.2.0
+([symfony/symfony#68459](https://github.com/symfony/symfony/pull/68459)), le processus parent ne vide plus un enfant
+qui est dans un gestionnaire : une longue importation ne retient donc plus le parent et les autres enfants jusqu'à sa
+fin ; seul un *worker* qui s'arrête vide chaque enfant, et attend celui qui importe.
+
+`--concurrency=N` fait du *worker* un parent qui récupère les messages et confie chacun à l'un d'au plus N processus
+enfants, dont chacun démarre l'application entière et ouvre ses propres connexions : comptez jusqu'à N fois les
+connexions à la base de données d'un seul *worker*. Le parent regroupe les messages par bus, transport et classe, et
+exécute seul le premier message de chaque groupe, pour savoir si son gestionnaire travaille par lots ;
+`ImportDocumentHandler` ne le fait pas, de sorte que ses messages sont ensuite répartis sur tous les enfants. Ce qui a
+été appris vit dans la mémoire du parent, et chaque redémarrage l'apprend de nouveau, la première importation seule.
+Donc :
+
+- **Les importations sur un transport à part.** Un message qui attend derrière la première importation après un
+  redémarrage, ou derrière un bassin occupé, n'attend rien dont il a besoin.
+- **Un second `messenger:consume` pour ce qui est urgent.** Son propre transport, son propre *worker*, sans
+  `--concurrency` quand ses gestionnaires sont courts : le parent d'un bassin devient le goulot d'étranglement des
+  messages courts.
+- **`--time-limit` à partir de l'importation la plus lente**, comme plus haut : la première importation après chaque
+  redémarrage, seule, reste alors une petite part du temps.
+- **`--memory-limit` pour les fuites.** Un enfant qui le dépasse est arrêté et remplacé sans réapprendre les groupes ;
+  le parent vérifie la même limite sur sa propre mémoire et, au-delà, arrête tout le *worker*, qui réapprend chaque
+  groupe quand le gestionnaire de processus le relance.
+
+## Le mode *worker* de FrankenPHP
+
+Une application qui reçoit les fichiers dans des requêtes servies par FrankenPHP en mode *worker*, qui garde le noyau
+d'une requête à l'autre, emploie FrankenPHP 1.14.1 ou plus récent, une version de sécurité. Deux de ses avis dépendent
+de la configuration. Une règle `match` qui envoie des requêtes à un *worker*, dans une application qui route sur
+`PATH_INFO`, est exposée à GHSA-hg2f-3j3f-v3r3 : déclarez le *worker* par son `file`, sans règle `match`. Un `root` de
+`php_server` bâti d'une valeur du client, comme `{query.tenant}`, est exposé à GHSA-h69m-723r-5w86 : donnez à `root` un
+répertoire fixe. Le troisième avis, dans `getenv()`, demande le JIT d'OPcache, coupé par défaut (GHSA-2v8j-j26h-cpx5).
+
+Un *worker* ne réensemence jamais `mt_rand()`, `rand()` ni `shuffle()` entre deux requêtes : une valeur qu'un tiers ne
+doit pas deviner se tire avec `random_int()` ou `Random\Randomizer`. Le bundle ne tire aucune de ses valeurs avec ces
+fonctions.
