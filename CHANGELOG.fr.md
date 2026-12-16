@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=30112f02b773513a8e32333c8bde2363dad6842ed0c23c1e638e0a4601f6ec7b -->
+<!-- phil-dev source-sha256=70cfbbca193d5fba0bf47b4a20cd352af67a9e1c2afa4f7e024bb7261523ebc9 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,34 @@ Tous les changements notables de `phil/document-import-bundle` sont consignés d
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.0-alpha - 2026-12-16
 
-La prochaine version est la 0.1.1-alpha.
+`FilesystemPendingImports` refuse un répertoire ouvert à d'autres comptes.
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/media-bundle` 0.5, la version mineure de sa branche principale, en
+  plus de la 0.4.
+- Les dépendances de développement acceptent `phil/media-bundle` 0.6, la version mineure qu'ouvre sa branche
+  principale, en plus de la 0.4 et de la 0.5.
+- Exige `phil/ujo` 0.2, la version mineure publiée le 2026-12-15, et aucune plus ancienne.
+- Les dépendances de développement prennent `phil/upload-scan-bundle` 0.2, la version mineure publiée le 2026-12-15, et
+  aucune plus ancienne.
+
+### Sécurité
+
+- `FilesystemPendingImports` refuse un répertoire qui accorde une permission à son groupe ou aux autres comptes, et crée
+  chaque fichier en mode 0600 sous un nom temporaire avant de le renommer à sa place. Un répertoire créé d'avance avec un
+  mode plus large laissait un autre compte local lire les fichiers qui attendent le *worker*, et un fichier était créé
+  avec le mode du masque (*umask*), puis restreint : un compte qui l'ouvrait entre-temps continuait de lire ce qui y
+  était écrit ensuite. Donnez le mode 0700 à `async.directory`. Voir
+  [Où les fichiers attendent](doc/fr/worker.md#où-les-fichiers-attendent).
+- Un fichier dont le nom n'est pas en UTF-8 ne laisse plus ses octets dans le répertoire des importations en attente :
+  son nom et son format sont encodés avant toute écriture, et une écriture qui échoue retire ce qui a été écrit.
+- Exige `phil/document-import` 0.1.3-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+
+## 0.1.1-alpha - 2026-12-08
 
 Documentation et développement seulement.
 

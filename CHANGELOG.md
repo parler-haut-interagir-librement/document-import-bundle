@@ -6,6 +6,30 @@ All notable changes to `phil/document-import-bundle` will be documented in this 
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-16
+
+`FilesystemPendingImports` refuses a directory open to other accounts.
+
+### Changed
+
+- The development requirements accept `phil/media-bundle` 0.5, the minor version of its main branch, as well as 0.4.
+- The development requirements accept `phil/media-bundle` 0.6, the minor version its main branch opens, as well as
+  0.4 and 0.5.
+- Requires `phil/ujo` 0.2, the minor version published on 2026-12-15, and no earlier one.
+- The development requirements take `phil/upload-scan-bundle` 0.2, the minor version published on 2026-12-15, and no
+  earlier one.
+
+### Security
+
+- `FilesystemPendingImports` refuses a directory that grants any permission to its group or to other accounts, and
+  creates each file with mode 0600 under a temporary name before renaming it into place. A directory made beforehand
+  with a wider mode let another local account read the files waiting for the worker, and a file was created with the
+  mode of the umask, then narrowed: an account that opened it in between kept reading what was written next. Give
+  `async.directory` mode 0700. See [Where the files wait](doc/worker.md#where-the-files-wait).
+- A file whose name is not UTF-8 no longer leaves its bytes in the directory of the pending imports: its name and
+  format are encoded before any write, and a write that fails removes what was written.
+- Requires `phil/document-import` 0.1.3-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.1-alpha - 2026-12-08
 
 Documentation and development only.
