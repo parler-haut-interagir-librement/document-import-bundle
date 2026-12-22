@@ -6,6 +6,24 @@ All notable changes to `phil/document-import-bundle` will be documented in this 
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.1-alpha - 2026-12-22
+
+### Changed
+
+- Requires `phil/document-import` 0.2, `phil/svg-sanitizer` 0.2 and `phil/ujo` 0.3, the minor versions published on
+  2026-12-18, and no earlier ones.
+- The development requirements take `phil/media-bundle` 0.7, the minor version published on 2026-12-18, and no earlier
+  one.
+
+### Security
+
+- [FrankenPHP's worker mode](doc/worker.md#frankenphps-worker-mode) asks for FrankenPHP 1.14.2 or later in worker mode:
+  that release fixes thirteen flaws, one of them high, for a `root` built from a value of the client, and three in
+  worker mode.
+- Refuses `twig/twig` before 3.32.1 when installed: the security release of Twig of 2026-12-21 fixes the advisories on
+  the earlier versions, which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`,
+  `CVE-2026-156285` and `CVE-2026-156286`.
+
 ## 0.2.0-alpha - 2026-12-16
 
 `FilesystemPendingImports` refuses a directory open to other accounts.

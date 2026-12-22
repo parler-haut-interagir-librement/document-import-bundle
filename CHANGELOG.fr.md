@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=70cfbbca193d5fba0bf47b4a20cd352af67a9e1c2afa4f7e024bb7261523ebc9 -->
+<!-- phil-dev source-sha256=ef68d8b9c1a1295542b86af894e56b932c193aa9ba9a7d8ccc0dca66fb5cf8b5 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,24 @@
 Tous les changements notables de `phil/document-import-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-22
+
+### Modifié
+
+- Exige `phil/document-import` 0.2, `phil/svg-sanitizer` 0.2 et `phil/ujo` 0.3, les versions mineures publiées le
+  2026-12-18, et aucune plus ancienne.
+- Les dépendances de développement prennent `phil/media-bundle` 0.7, la version mineure publiée le 2026-12-18, et aucune
+  plus ancienne.
+
+### Sécurité
+
+- [Le mode *worker* de FrankenPHP](doc/fr/worker.md#le-mode-worker-de-frankenphp) demande FrankenPHP 1.14.2 ou plus
+  récent en mode *worker* : cette version corrige treize failles, dont une haute, pour un `root` bâti d'une valeur du
+  client, et trois dans le mode *worker*.
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
 
 ## 0.2.0-alpha - 2026-12-16
 

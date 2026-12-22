@@ -27,15 +27,15 @@
         "php": ">=8.5",
         "ext-mbstring": "*",
         "ext-sodium": "*",
-        "phil/document-import": "^0.1.3@dev",
-        "phil/svg-sanitizer": "^0.1@dev",
-        "phil/ujo": "^0.2@dev",
+        "phil/document-import": "^0.2@dev",
+        "phil/svg-sanitizer": "^0.2@dev",
+        "phil/ujo": "^0.3@dev",
         "psr/event-dispatcher": "^1.0",
         "symfony/config": "^8.2",
         "symfony/dependency-injection": "^8.2"
     },
     "require-dev": {
-        "phil/media-bundle": "^0.4@dev || ^0.5@dev || ^0.6@dev",
+        "phil/media-bundle": "^0.7@dev",
         "phil/upload-scan": "^0.1@dev",
         "phil/upload-scan-bundle": "^0.2@dev",
         "phpunit/phpunit": "^13.4",
@@ -48,7 +48,10 @@
         "symfony/messenger": "^8.2",
         "symfony/twig-bundle": "^8.2",
         "symfony/yaml": "^8.2",
-        "twig/twig": "^3.31.1"
+        "twig/twig": "^3.32.1"
+    },
+    "conflict": {
+        "twig/twig": "<3.32.1"
     },
     "suggest": {
         "phil/media-bundle": "For the imported images stored in the media library",
@@ -70,7 +73,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }
