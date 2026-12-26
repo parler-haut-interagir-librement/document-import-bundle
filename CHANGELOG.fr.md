@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=ef68d8b9c1a1295542b86af894e56b932c193aa9ba9a7d8ccc0dca66fb5cf8b5 -->
+<!-- phil-dev source-sha256=b4d66a887b9ab5615a6382de23e61c1d4c421c9940f734079ed17af176f5d8ee -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,20 @@
 Tous les changements notables de `phil/document-import-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.2-alpha - 2026-12-26
+
+### Modifié
+
+- Accepte `phil/ujo` 0.4, la version mineure qu'ouvre sa branche principale, ainsi que 0.3.
+- Exige `phil/document-import` 0.2.1-alpha ; les versions antérieures ne sont plus acceptées.
+
+### Sécurité
+
+- Refuse `phil/media-bundle` avant la 0.8.0-alpha, sa dernière version de sécurité, quand il est installé ; les versions
+  antérieures ne sont plus acceptées.
+- Refuse `phil/upload-scan-bundle` avant la 0.2.4-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
 
 ## 0.2.1-alpha - 2026-12-22
 
