@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b4d66a887b9ab5615a6382de23e61c1d4c421c9940f734079ed17af176f5d8ee -->
+<!-- phil-dev source-sha256=3731519eaffcd21728a0d38398560daf68cdca8e061622290f9ca553d8fcd8f0 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,15 @@
 Tous les changements notables de `phil/document-import-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.3-alpha - 2026-12-29
+
+### Sécurité
+
+- [Le mode *worker* de FrankenPHP](doc/fr/worker.md#le-mode-worker-de-frankenphp) demande FrankenPHP 1.14.3 ou plus
+  récent en mode *worker* : ses notes énumèrent six failles, trois moyennes et trois basses, dont une dans le mode
+  *worker*, sur les systèmes de fichiers qui ignorent la casse. La page nomme les deux qui s'évitent à l'installation,
+  sans correctif dans le code.
 
 ## 0.2.2-alpha - 2026-12-26
 
